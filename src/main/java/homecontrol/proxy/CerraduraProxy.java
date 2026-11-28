@@ -1,14 +1,13 @@
 package homecontrol.proxy;
 
 import homecontrol.abstracciones.Dispositivo;
-import homecontrol.abstracciones.IBloqueable;
 import homecontrol.dispositivos.CerraduraInteligente;
 
 /**
  * Proxy de proteccion + carga diferida de una cerradura.
  * Crea la cerradura real solo cuando hace falta y exige PIN para desbloquear.
  */
-public class CerraduraProxy extends Dispositivo implements IBloqueable {
+public class CerraduraProxy extends Dispositivo {
 
     private static final String PIN = "1234";
     private static final int MAX_INTENTOS = 3;
@@ -54,12 +53,10 @@ public class CerraduraProxy extends Dispositivo implements IBloqueable {
         bloquear();
     }
 
-    @Override
     public void bloquear() {
         real().bloquear();   // bloquear siempre esta permitido
     }
 
-    @Override
     public void desbloquear() {
         if (!autenticado) {
             System.out.println("[PROXY] Acceso denegado: " + getNombre() + " requiere autenticacion.");

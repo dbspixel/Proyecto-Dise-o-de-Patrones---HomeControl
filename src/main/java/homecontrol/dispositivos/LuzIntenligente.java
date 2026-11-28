@@ -1,12 +1,11 @@
 package homecontrol.dispositivos;
 
 import homecontrol.abstracciones.Dispositivo;
-import homecontrol.abstracciones.IEncendible;
 import homecontrol.state.EstadoApagado;
 import homecontrol.state.IEstado;
 
 /** Contexto del patron State: delega su comportamiento en el estado actual. */
-public class LuzIntenligente extends Dispositivo implements IEncendible {
+public class LuzIntenligente extends Dispositivo {
 
     private IEstado estado = new EstadoApagado();
 
@@ -19,7 +18,6 @@ public class LuzIntenligente extends Dispositivo implements IEncendible {
         encender();
     }
 
-    @Override
     public void encender() {
         if (estado.getNombre().equals("ENCENDIDO")) {
             System.out.println(getNombre() + " ya estaba encendida.");
@@ -29,7 +27,6 @@ public class LuzIntenligente extends Dispositivo implements IEncendible {
         System.out.println(getNombre() + " encendida.");
     }
 
-    @Override
     public void apagar() {
         if (estado.getNombre().equals("APAGADO")) {
             System.out.println(getNombre() + " ya estaba apagada.");

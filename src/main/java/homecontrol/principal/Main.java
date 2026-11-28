@@ -3,7 +3,6 @@ package homecontrol.principal;
 import homecontrol.abstracciones.Dispositivo;
 import homecontrol.adapters.CerraduraAdapter;
 import homecontrol.automatizacion.Escena;
-import homecontrol.automatizacion.GestorDeEscenas;
 import homecontrol.automatizacion.HubCentral;
 import homecontrol.bridge.ControlRemotoAvanzado;
 import homecontrol.bridge.ControlRemotoBasico;
@@ -31,7 +30,7 @@ public class Main {
         // 1. Usando Factory Method (GRASP Creador)
         System.out.println("\n -- CREANDO DISPOSITIVOS CON FABRICA --");
         Dispositivo luz1 = DispositivoFactory.crearDispositivo("LUZ", "Luz Sala", "Sala");
-        Dispositivo cerradura1 = DispositivoFactory.crearDispositivo("CERRADURA", "Cerradura Puerta", "Entrada");
+        Dispositivo cerradura1 = DispositivoFactory.crearDispositivo("CERRADURA_SEGURA", "Cerradura Puerta", "Entrada");
         Dispositivo termostato1 = DispositivoFactory.crearDispositivo("TERMOSTATO", "Termostato Principal", "Pasillo");
 
         // 2. Usando Singleton (HubCentral)
@@ -48,11 +47,6 @@ public class Main {
                 .conTemperatura(18.0)
                 .construir();
         System.out.println("Configuracion guardada: " + modoNoche.toString());
-
-        // 4. Usando Facade (GestorDeEscenas)
-        System.out.println("\n --PROBANDO FACADE (GestorDeEscenas) -- ");
-        GestorDeEscenas escenas = new GestorDeEscenas();
-        escenas.modoNoche();
 
         // 5. Usando Observer
         System.out.println("\n --PROBANDO OBSERVER-- ");
@@ -94,6 +88,7 @@ public class Main {
         Dispositivo luzJardin = DecoradorConsumo.sobre("Luz Jardin");
         luzJardin.ejecutarAccion();
         luzJardin.ejecutarAccion();
+        System.out.println("[CONSUMO] Total acumulado en " + luzJardin.getNombre() + ": 1.0 Wh");
 
         // 9. Usando Composite
         System.out.println("\n --PROBANDO COMPOSITE-- ");

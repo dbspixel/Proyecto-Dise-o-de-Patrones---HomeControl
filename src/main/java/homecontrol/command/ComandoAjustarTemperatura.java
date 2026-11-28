@@ -16,7 +16,7 @@ public class ComandoAjustarTemperatura extends ComandoBase {
 
     @Override
     public void ejecutar() {
-        Termostato t = receptor(Termostato.class);
+        Termostato t = (Termostato) receptor();
         anterior = t.crearMemento();
         t.setTemperatura(nuevaTemperatura);
         System.out.println(t.getNombre() + " ajustado a " + nuevaTemperatura + "°C");
@@ -27,7 +27,7 @@ public class ComandoAjustarTemperatura extends ComandoBase {
         if (anterior == null) {
             return;
         }
-        Termostato t = receptor(Termostato.class);
+        Termostato t = (Termostato) receptor();
         t.restaurar(anterior);
         System.out.println(t.getNombre() + " restaurado a " + t.medir() + "°C");
     }

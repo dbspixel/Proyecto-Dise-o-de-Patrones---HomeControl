@@ -1,6 +1,6 @@
 package homecontrol.command;
 
-import homecontrol.abstracciones.IEncendible;
+import homecontrol.dispositivos.LuzIntenligente;
 
 public class ComandoEncenderLuz extends ComandoBase {
     public ComandoEncenderLuz(String nombreDispositivo) {
@@ -9,11 +9,11 @@ public class ComandoEncenderLuz extends ComandoBase {
 
     @Override
     public void ejecutar() {
-        receptor(IEncendible.class).encender();
+        ((LuzIntenligente) receptor()).encender();
     }
 
     @Override
     public void deshacer() {
-        receptor(IEncendible.class).apagar();
+        ((LuzIntenligente) receptor()).apagar();
     }
 }

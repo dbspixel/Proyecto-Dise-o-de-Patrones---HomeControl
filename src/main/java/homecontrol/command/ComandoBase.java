@@ -15,14 +15,12 @@ public abstract class ComandoBase implements Comando {
         this.nombreDispositivo = nombreDispositivo;
     }
 
-    protected <T> T receptor(Class<T> capacidad) {
+    /** Localiza el dispositivo en el hub por su nombre (sin inyeccion de dependencias). */
+    protected Dispositivo receptor() {
         Dispositivo d = HubCentral.getInstancia().buscarPorNombre(nombreDispositivo);
         if (d == null) {
             throw new IllegalStateException("Dispositivo no registrado en el hub: " + nombreDispositivo);
         }
-        if (!capacidad.isInstance(d)) {
-            throw new IllegalStateException(nombreDispositivo + " no soporta " + capacidad.getSimpleName());
-        }
-        return capacidad.cast(d);
+        return d;
     }
 }

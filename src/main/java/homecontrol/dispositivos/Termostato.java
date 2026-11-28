@@ -1,11 +1,10 @@
 package homecontrol.dispositivos;
 
 import homecontrol.abstracciones.Dispositivo;
-import homecontrol.abstracciones.IMedible;
 import homecontrol.memento.MementoTermostato;
 
 /** Originator del patron Memento: crea y restaura sus propias instantaneas. */
-public class Termostato extends Dispositivo implements IMedible {
+public class Termostato extends Dispositivo {
 
     private double temperatura = 24.0;
 
@@ -13,7 +12,6 @@ public class Termostato extends Dispositivo implements IMedible {
         super(nombre, ubicacion);
     }
 
-    @Override
     public double medir() {
         return temperatura;
     }
