@@ -2,12 +2,12 @@
 
 HomeControl es un sistema desarrollado en Java (Maven) que permite la gestión centralizada de dispositivos inteligentes en el hogar (luces, cerraduras y termostatos). El proyecto fue diseñado aplicando rigurosamente patrones de diseño GoF, principios SOLID y patrones GRASP para garantizar un bajo acoplamiento y alta cohesión.
 
-## 🛠️ Tecnologías Utilizadas
+##  Tecnologías Utilizadas
 *   **Lenguaje:** Java
 *   **Gestor de dependencias:** Apache Maven
 *   **Entorno:** Apache NetBeans
 
-## 🧩 Patrones de Diseño Aplicados (GoF)
+## Patrones de Diseño Aplicados (GoF)
 
 ### Creacionales
 *   **Singleton:** `HubCentral` (único punto de coordinación).
@@ -30,11 +30,11 @@ HomeControl es un sistema desarrollado en Java (Maven) que permite la gestión c
 *   **Command:** `ControlComandos` y comandos específicos (con opción de deshacer).
 *   **Memento:** `HistorialTermostato` (restauración de estados anteriores).
 
-## 🏗️ Principios de Diseño
+##  Principios de Diseño
 *   **SOLID:** Se aplicaron SRP, OCP, LSP, ISP y DIP (sin uso de inyección de dependencias por constructor, manteniendo la instanciación interna).
 *   **GRASP:** Se aplicaron Experto, Creador, Bajo Acoplamiento, Alta Cohesión y Controlador.
 
-## 🚀 Cómo ejecutar el proyecto
+## s Cómo ejecutar el proyecto
 1. Clona el repositorio.
 2. Abre el proyecto en Apache NetBeans (o tu IDE favorito).
 3. Compila el proyecto usando Maven:
