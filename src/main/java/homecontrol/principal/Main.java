@@ -43,6 +43,16 @@ public class Main {
                 .construir();
         System.out.println("Configuracion guardada: " + modoNoche.toString());
 
+        // 4. Usando Prototype (clonado de escenas)
+        System.out.println("\n --PROBANDO PROTOTYPE-- ");
+        Escena copia = modoNoche.clonar();          // copia exacta del prototipo
+        copia.setNombre("Modo Noche Invitados");    // modificamos SOLO la copia
+        copia.setIntensidadLuces(30);
+        copia.setTemperaturaObjetivo(20.5);
+        System.out.println("Original : " + modoNoche);
+        System.out.println("Copia    : " + copia);
+        System.out.println("Son objetos independientes? " + (modoNoche != copia));
+
         // 5. Usando Observer
         System.out.println("\n --PROBANDO OBSERVER-- ");
         SensorMovimiento sensor = new SensorMovimiento();

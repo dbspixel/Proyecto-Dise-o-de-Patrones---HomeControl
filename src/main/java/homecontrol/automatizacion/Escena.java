@@ -8,12 +8,41 @@ package homecontrol.automatizacion;
  *
  * @author Administrator
  */
-public class Escena {
+public class Escena implements Prototipo {
     private String nombre;
     private int intensidadLuces;       
     private double temperaturaObjetivo;    
 
     private Escena() {}
+
+    /**
+     * Constructor de copia (Prototype): crea un nuevo objeto con los datos
+     * del prototipo. Como todos los campos son primitivos/inmutables
+     * (String, int, double), esta copia es efectivamente profunda:
+     * modificar la copia no afecta al original.
+     */
+    private Escena(Escena prototipo) {
+        this.nombre = prototipo.nombre;
+        this.intensidadLuces = prototipo.intensidadLuces;
+        this.temperaturaObjetivo = prototipo.temperaturaObjetivo;
+    }
+
+    @Override
+    public Escena clonar() {
+        return new Escena(this);
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setIntensidadLuces(int intensidadLuces) {
+        this.intensidadLuces = intensidadLuces;
+    }
+
+    public void setTemperaturaObjetivo(double temperaturaObjetivo) {
+        this.temperaturaObjetivo = temperaturaObjetivo;
+    }
 
     public String getNombre() { 
         return nombre; 
