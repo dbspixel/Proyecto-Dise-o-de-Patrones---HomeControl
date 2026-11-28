@@ -17,6 +17,9 @@ import homecontrol.decorator.DecoradorConsumo;
 import homecontrol.dispositivos.LuzIntenligente;
 import homecontrol.dispositivos.Termostato;
 import homecontrol.fabrica.DispositivoFactory;
+import homecontrol.fabrica.DispositivoFactoryAbstract;
+import homecontrol.fabrica.FabricaDispositivosInteligentes;
+import homecontrol.fabrica.FabricaDispositivosLegacy;
 import homecontrol.facade.HomeControlFacade;
 import homecontrol.memento.HistorialTermostato;
 import homecontrol.observer.LuzAutomatica;
@@ -154,7 +157,12 @@ public class Main {
         termo.restaurar(historial.deshacer());
         System.out.println("Tras restaurar: " + termo.medir() + "°C");
 
-        // 14. Facade completo (HomeControlFacade)
+        // 15. Abstract Factory (el cliente trabaja solo con la interfaz de familia)
+        System.out.println("\n --PROBANDO ABSTRACT FACTORY-- ");
+        crearYMostrarDispositivos(new FabricaDispositivosInteligentes(), "FAMILIA INTELIGENTE");
+        crearYMostrarDispositivos(new FabricaDispositivosLegacy(), "FAMILIA LEGACY");
+
+        // 16. Facade completo (HomeControlFacade)
         System.out.println("\n --PROBANDO FACADE COMPLETO-- ");
         HomeControlFacade facade = new HomeControlFacade();
         facade.ejecutarTodosLosDispositivos();
@@ -162,5 +170,21 @@ public class Main {
         facade.revertirEscena();
         facade.modoDia();
         facade.mostrarEstado();
+    }
+
+    /**
+     * Cliente del patron Abstract Factory: recibe la fabrica por su interfaz y
+     * crea+toda la familia SIN conocer ninguna clase concreta de dispositivo.
+     */
+    private static void crearYMostrarDispositivos(DispositivoFactoryAbstract fabrica, String nombreFamilia) {
+        System.out.println("[" + nombreFamilia + "]");
+        Dispositivo luz = fabrica.crearLuz("Luz pasillo", "Piso 1");
+        Dispositivo cerradura = fabrica.crearCerradura("Cerradura garage", "Exterior");
+        Dispositivo termostato = fabrica.crearTermostato("Clima bodega", "Sotano");
+
+        for (Dispositivo d : new Dispositivo[]{luz, cerradura, termostato}) {
+            System.out.println("  Creado: " + d.getNombre() + " -> " + d.getClass().getSimpleName());
+            d.ejecutarAccion();
+        }
     }
 }
