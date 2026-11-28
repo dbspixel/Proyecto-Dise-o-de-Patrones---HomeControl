@@ -9,7 +9,6 @@ import homecontrol.command.ComandoBloquearCerradura;
 import homecontrol.command.ComandoDesbloquearCerradura;
 import homecontrol.command.ComandoEncenderLuz;
 import homecontrol.command.ControlComandos;
-import homecontrol.fabrica.DispositivoFactory;
 
 /**
  * Facade: interfaz unica y simple sobre varios subsistemas
@@ -25,13 +24,24 @@ public class HomeControlFacade {
     private final HubCentral hub = HubCentral.getInstancia();
     private final ControlComandos control = new ControlComandos();
 
-    /** Crea un dispositivo con la fabrica y lo registra en el hub en un solo paso. */
+    /**
+     * SRP / GRASP Experto en Informacion: quien conoce los dispositivos registrados
+     * es el HubCentral (el experto), no la fachada. La fachada solo delega.
+     */
     public Dispositivo registrarDispositivo(String tipo, String nombre, String ubicacion) {
-        Dispositivo d = DispositivoFactory.crearDispositivo(tipo, nombre, ubicacion);
-        if (d != null) {
-            hub.agregarDispositivo(d);
+        return hub.registrarDispositivo(tipo, nombre, ubicacion);
+    }
+
+    /**
+     * Ejecucion masiva: antes vivia en HubCentral.ejecutarTodo(), pero eso era
+     * logica de automatizacion/escenas que no le correspondia al inventario del
+     * hub. Se extrae aqui (Facade = orquestador del subsistema).
+     */
+    public void ejecutarTodosLosDispositivos() {
+        System.out.println("--Ejecutando todos los dispositivos--");
+        for (Dispositivo d : hub.getDispositivos()) {
+            d.ejecutarAccion();
         }
-        return d;
     }
 
     public void modoNoche() {

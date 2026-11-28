@@ -27,18 +27,13 @@ import homecontrol.proxy.CerraduraProxy;
 
 public class Main {
     public static void main(String[] args) {
-        // 1. Usando Factory Method (GRASP Creador)
-        System.out.println("\n -- CREANDO DISPOSITIVOS CON FABRICA --");
-        Dispositivo luz1 = DispositivoFactory.crearDispositivo("LUZ", "Luz Sala", "Sala");
-        Dispositivo cerradura1 = DispositivoFactory.crearDispositivo("CERRADURA_SEGURA", "Cerradura Puerta", "Entrada");
-        Dispositivo termostato1 = DispositivoFactory.crearDispositivo("TERMOSTATO", "Termostato Principal", "Pasillo");
-
-        // 2. Usando Singleton (HubCentral)
+        // 1. Usando Singleton (HubCentral) + Factory interna del Hub (GRASP Creador/Experto)
+        System.out.println("\n -- REGISTRANDO DISPOSITIVOS EN EL HUB (FACTORY) --");
         System.out.println("Configurando Hub central..");
         HubCentral hub = HubCentral.getInstancia();
-        hub.agregarDispositivo(luz1);
-        hub.agregarDispositivo(cerradura1);
-        hub.agregarDispositivo(termostato1);
+        Dispositivo luz1 = hub.registrarDispositivo("LUZ", "Luz Sala", "Sala");
+        Dispositivo cerradura1 = hub.registrarDispositivo("CERRADURA_SEGURA", "Cerradura Puerta", "Entrada");
+        Dispositivo termostato1 = hub.registrarDispositivo("TERMOSTATO", "Termostato Principal", "Pasillo");
 
         // 3. Usando Builder (Patrón Creacional Adicional)
         System.out.println("\n -- CREANDO ESCENA CON BUILDER --");
@@ -83,7 +78,7 @@ public class Main {
 
         // 8. Usando Decorator
         System.out.println("\n --PROBANDO DECORATOR-- ");
-        hub.agregarDispositivo(DispositivoFactory.crearDispositivo("LUZ", "Luz Jardin", "Jardin"));
+        hub.registrarDispositivo("LUZ", "Luz Jardin", "Jardin");
         DecoradorBitacora.sobre("Luz Jardin");
         Dispositivo luzJardin = DecoradorConsumo.sobre("Luz Jardin");
         luzJardin.ejecutarAccion();
@@ -152,6 +147,7 @@ public class Main {
         // 14. Facade completo (HomeControlFacade)
         System.out.println("\n --PROBANDO FACADE COMPLETO-- ");
         HomeControlFacade facade = new HomeControlFacade();
+        facade.ejecutarTodosLosDispositivos();
         facade.modoNoche();
         facade.revertirEscena();
         facade.modoDia();
