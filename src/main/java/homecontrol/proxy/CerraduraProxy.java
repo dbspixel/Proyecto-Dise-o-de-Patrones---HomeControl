@@ -12,7 +12,7 @@ public class CerraduraProxy extends Dispositivo {
     private static final String PIN = "1234";
     private static final int MAX_INTENTOS = 3;
 
-    private CerraduraInteligente real;      // creada bajo demanda
+    private CerraduraInteligente real;      
     private boolean autenticado = false;
     private int intentosFallidos = 0;
 
@@ -22,7 +22,7 @@ public class CerraduraProxy extends Dispositivo {
 
     private CerraduraInteligente real() {
         if (real == null) {
-            System.out.println("[PROXY] Creando cerradura real de " + getNombre());
+            System.out.println("PROXY: Creando cerradura real de " + getNombre());
             real = new CerraduraInteligente(getNombre(), getUbicacion());
         }
         return real;
@@ -30,16 +30,16 @@ public class CerraduraProxy extends Dispositivo {
 
     public boolean autenticar(String pin) {
         if (intentosFallidos >= MAX_INTENTOS) {
-            System.out.println("[PROXY] Cerradura bloqueada por intentos fallidos.");
+            System.out.println("PROXY: Cerradura bloqueada por intentos fallidos.");
             return false;
         }
         if (PIN.equals(pin)) {
             autenticado = true;
             intentosFallidos = 0;
-            System.out.println("[PROXY] PIN correcto.");
+            System.out.println("PROXY: PIN correcto.");
         } else {
             intentosFallidos++;
-            System.out.println("[PROXY] PIN incorrecto (" + intentosFallidos + "/" + MAX_INTENTOS + ").");
+            System.out.println("PROXY: PIN incorrecto (" + intentosFallidos + "/" + MAX_INTENTOS + ").");
         }
         return autenticado;
     }
@@ -54,12 +54,12 @@ public class CerraduraProxy extends Dispositivo {
     }
 
     public void bloquear() {
-        real().bloquear();   // bloquear siempre esta permitido
+        real().bloquear();   
     }
 
     public void desbloquear() {
         if (!autenticado) {
-            System.out.println("[PROXY] Acceso denegado: " + getNombre() + " requiere autenticacion.");
+            System.out.println("PROXY: Acceso denegado: " + getNombre() + " requiere autenticacion.");
             return;
         }
         real().desbloquear();

@@ -3,7 +3,7 @@ package homecontrol.command;
 import homecontrol.dispositivos.Termostato;
 import homecontrol.memento.MementoTermostato;
 
-/** Comando que usa Memento para poder deshacer el cambio de temperatura. */
+
 public class ComandoAjustarTemperatura extends ComandoBase {
 
     private final double nuevaTemperatura;

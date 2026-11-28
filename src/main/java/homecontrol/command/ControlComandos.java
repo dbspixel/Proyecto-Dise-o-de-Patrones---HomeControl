@@ -3,7 +3,7 @@ package homecontrol.command;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-/** Invoker: ejecuta comandos sin conocer a los receptores y guarda el historial para deshacer. */
+
 public class ControlComandos {
 
     private final Deque<Comando> historial = new ArrayDeque<>();

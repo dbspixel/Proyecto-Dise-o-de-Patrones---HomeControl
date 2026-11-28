@@ -3,7 +3,7 @@ package homecontrol.dispositivos;
 import homecontrol.abstracciones.Dispositivo;
 import homecontrol.memento.MementoTermostato;
 
-/** Originator del patron Memento: crea y restaura sus propias instantaneas. */
+
 public class Termostato extends Dispositivo {
 
     private double temperatura = 24.0;
@@ -22,7 +22,7 @@ public class Termostato extends Dispositivo {
 
     @Override
     public void ejecutarAccion() {
-        System.out.println(getNombre() + " midiendo: " + medir() + "°C");
+        System.out.println(getNombre() + " midiendo: " + medir() + "C");
     }
 
     public MementoTermostato crearMemento() {

@@ -4,18 +4,7 @@
  */
 package homecontrol.automatizacion;
 
-/**
- * Contrato del patrón Prototype: todo objeto clonable debe poder
- * devolver una copia independiente de sí mismo.
- *
- * @author Administrator
- */
-public interface Prototipo {
 
-    /**
-     * Devuelve una copia exacta (independiente) del prototipo.
-     *
-     * @return nuevo objeto con los mismos datos
-     */
+public interface Prototipo {
     Escena clonar();
 }

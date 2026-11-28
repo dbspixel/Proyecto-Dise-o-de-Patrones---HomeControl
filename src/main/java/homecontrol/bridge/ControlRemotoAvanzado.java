@@ -1,6 +1,6 @@
 package homecontrol.bridge;
 
-/** Abstraccion refinada: agrega funciones programadas sobre el mismo puente. */
+
 public class ControlRemotoAvanzado extends ControlRemoto {
 
     public ControlRemotoAvanzado(String tipoProtocolo) {

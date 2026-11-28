@@ -1,6 +1,6 @@
 package homecontrol.bridge;
 
-/** Abstraccion refinada: solo encender y apagar. */
+
 public class ControlRemotoBasico extends ControlRemoto {
 
     public ControlRemotoBasico(String tipoProtocolo) {

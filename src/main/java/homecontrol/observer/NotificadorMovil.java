@@ -11,6 +11,6 @@ public class NotificadorMovil implements Observador {
 
     @Override
     public void actualizar(String mensaje) {
-        System.out.println("[PUSH a " + usuario + "] " + mensaje);
+        System.out.println("Ingrese a " + usuario + mensaje);
     }
 }

@@ -2,7 +2,7 @@ package homecontrol.dispositivos;
 
 import homecontrol.abstracciones.Dispositivo;
 
-/** Cerradura inteligente (hoja del Composite). */
+
 public class CerraduraInteligente extends Dispositivo {
 
     public CerraduraInteligente(String nombre, String ubicacion) {

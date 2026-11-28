@@ -15,11 +15,11 @@ public class DispositivoFactory {
                 return new CerraduraInteligente(nombre, ubicacion);
             case "TERMOSTATO":
                 return new Termostato(nombre, ubicacion);
-            case "CERRADURA_SEGURA":      // Proxy de proteccion
+            case "CERRADURA SEGURA":      
                 return new CerraduraProxy(nombre, ubicacion);
-            case "CERRADURA_LEGACY":      // Adapter
+            case "CERRADURA LEGACY":      
                 return new CerraduraAdapter();
-            case "TERMOSTATO_LEGACY":     // Adapter
+            case "TERMOSTATO LEGACY":     
                 return new TermostatoAdapter();
             default:
                 System.out.println("Tipo no valido");

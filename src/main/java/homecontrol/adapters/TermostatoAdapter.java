@@ -3,7 +3,6 @@ package homecontrol.adapters;
 import homecontrol.abstracciones.Dispositivo;
 import homecontrol.legacy.TermostatoLegacy;
 
-/** Adapter de objeto: traduce leerFahrenheit() a medir() en Celsius. */
 public class TermostatoAdapter extends Dispositivo {
 
     private TermostatoLegacy termostatoViejo = new TermostatoLegacy();
@@ -19,6 +18,6 @@ public class TermostatoAdapter extends Dispositivo {
 
     @Override
     public void ejecutarAccion() {
-        System.out.println(getNombre() + " (adaptado) midiendo: " + medir() + "°C");
+        System.out.println(getNombre() + " (adaptado) midiendo: " + medir() + "C");
     }
 }

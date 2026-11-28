@@ -15,12 +15,6 @@ public class Escena implements Prototipo {
 
     private Escena() {}
 
-    /**
-     * Constructor de copia (Prototype): crea un nuevo objeto con los datos
-     * del prototipo. Como todos los campos son primitivos/inmutables
-     * (String, int, double), esta copia es efectivamente profunda:
-     * modificar la copia no afecta al original.
-     */
     private Escena(Escena prototipo) {
         this.nombre = prototipo.nombre;
         this.intensidadLuces = prototipo.intensidadLuces;
@@ -57,8 +51,8 @@ public class Escena implements Prototipo {
     @Override
     public String toString() {
         return "Escena: " + nombre + 
-               " | Luces: " + intensidadLuces + 
-               " | Temp: " + temperaturaObjetivo;
+               " Luces: " + intensidadLuces + 
+               " Temp: " + temperaturaObjetivo;
     }
 
     public static class Builder {

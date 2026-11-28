@@ -3,7 +3,6 @@ package homecontrol.adapters;
 import homecontrol.abstracciones.Dispositivo;
 import homecontrol.legacy.CerraduraViejaLegacy;
 
-/** Adapter de objeto: traduce girarLlave() del equipo legacy a bloquear()/desbloquear(). */
 public class CerraduraAdapter extends Dispositivo {
 
     private final CerraduraViejaLegacy cerraduraVieja = new CerraduraViejaLegacy();

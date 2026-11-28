@@ -17,8 +17,8 @@ public class DecoradorBitacora extends DispositivoDecorador {
 
     @Override
     public void ejecutarAccion() {
-        System.out.println("[BITACORA] Inicio de accion en " + getNombre());
+        System.out.println("Inicio de accion en " + getNombre());
         super.ejecutarAccion();
-        System.out.println("[BITACORA] Fin de accion en " + getNombre());
+        System.out.println("Fin de accion en " + getNombre());
     }
 }

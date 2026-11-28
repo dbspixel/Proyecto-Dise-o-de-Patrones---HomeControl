@@ -5,10 +5,7 @@ import homecontrol.dispositivos.CerraduraInteligente;
 import homecontrol.dispositivos.LuzIntenligente;
 import homecontrol.dispositivos.Termostato;
 
-/**
- * Fabrica concreta 1 del patron Abstract Factory: familia de dispositivos
- * inteligentes modernos. Devuelve siempre las clases normales del proyecto.
- */
+
 public class FabricaDispositivosInteligentes implements DispositivoFactoryAbstract {
 
     @Override

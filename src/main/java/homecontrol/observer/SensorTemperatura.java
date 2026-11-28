@@ -3,7 +3,7 @@ package homecontrol.observer;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Segundo Sujeto: avisa a sus observadores cuando la temperatura supera el umbral. */
+
 public class SensorTemperatura implements Sujeto {
 
     private static final double UMBRAL = 30.0;
@@ -27,9 +27,9 @@ public class SensorTemperatura implements Sujeto {
     }
 
     public void registrarTemperatura(double grados) {
-        System.out.println("Sensor de temperatura leyo " + grados + "°C");
+        System.out.println("Sensor de temperatura leyo " + grados + "C");
         if (grados > UMBRAL) {
-            notificar("Temperatura alta: " + grados + "°C");
+            notificar("Temperatura alta: " + grados + "C");
         }
     }
 }

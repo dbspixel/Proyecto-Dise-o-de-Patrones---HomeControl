@@ -4,7 +4,7 @@ import homecontrol.abstracciones.Dispositivo;
 import homecontrol.state.EstadoApagado;
 import homecontrol.state.IEstado;
 
-/** Contexto del patron State: delega su comportamiento en el estado actual. */
+
 public class LuzIntenligente extends Dispositivo {
 
     private IEstado estado = new EstadoApagado();
@@ -36,7 +36,7 @@ public class LuzIntenligente extends Dispositivo {
         System.out.println(getNombre() + " apagada.");
     }
 
-    /** Solicitud que cambia de comportamiento segun el estado (State). */
+
     public void alternar() {
         estado.manejarSolicitud();
         estado = estado.siguiente();

@@ -3,12 +3,7 @@ package homecontrol.decorator;
 import homecontrol.abstracciones.Dispositivo;
 import homecontrol.automatizacion.HubCentral;
 
-/**
- * Decorador abstracto: ES un Dispositivo y TIENE un Dispositivo.
- * Sin inyeccion de dependencias: localiza el dispositivo a decorar en el
- * HubCentral (Singleton) por su nombre y se registra en su lugar, de modo que
- * varios decoradores se pueden apilar sobre el mismo dispositivo.
- */
+
 public abstract class DispositivoDecorador extends Dispositivo {
 
     protected final Dispositivo envuelto;
@@ -22,7 +17,7 @@ public abstract class DispositivoDecorador extends Dispositivo {
         this.envuelto = base;
     }
 
-    /** Sustituye al dispositivo original dentro del hub. */
+
     protected void registrarEnHub() {
         HubCentral.getInstancia().reemplazarDispositivo(getNombre(), this);
     }

@@ -4,10 +4,7 @@ import homecontrol.abstracciones.Dispositivo;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Composite: un grupo (habitacion, piso...) que es a la vez un Dispositivo.
- * Puede contener hojas u otros grupos y se ejecuta de forma uniforme.
- */
+
 public class GrupoDispositivos extends Dispositivo {
 
     private List<Dispositivo> hijos = new ArrayList<>();

@@ -2,7 +2,7 @@ package homecontrol.observer;
 
 import homecontrol.dispositivos.LuzIntenligente;
 
-/** Observador que ahora controla una luz real (creada internamente, sin inyeccion). */
+
 public class LuzAutomatica implements Observador {
 
     private final String nombre;

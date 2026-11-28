@@ -2,7 +2,7 @@ package homecontrol.decorator;
 
 import homecontrol.abstracciones.Dispositivo;
 
-/** Decorador concreto: acumula el consumo estimado de energia por uso. */
+
 public class DecoradorConsumo extends DispositivoDecorador {
 
     private static final double WH_POR_USO = 0.5;
@@ -22,6 +22,6 @@ public class DecoradorConsumo extends DispositivoDecorador {
     public void ejecutarAccion() {
         super.ejecutarAccion();
         consumoTotal += WH_POR_USO;
-        System.out.println("[CONSUMO] " + getNombre() + " acumula " + consumoTotal + " Wh");
+        System.out.println("CONSUMO " + getNombre() + " acumula " + consumoTotal + " Wh");
     }
 }
