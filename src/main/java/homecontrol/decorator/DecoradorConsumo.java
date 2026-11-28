@@ -24,8 +24,4 @@ public class DecoradorConsumo extends DispositivoDecorador {
         consumoTotal += WH_POR_USO;
         System.out.println("[CONSUMO] " + getNombre() + " acumula " + consumoTotal + " Wh");
     }
-
-    public double getConsumoTotal() {
-        return consumoTotal;
-    }
 }

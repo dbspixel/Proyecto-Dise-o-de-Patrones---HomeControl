@@ -1,6 +1,6 @@
 package homecontrol.command;
 
-import homecontrol.abstracciones.IBloqueable;
+import homecontrol.proxy.CerraduraProxy;
 
 public class ComandoBloquearCerradura extends ComandoBase {
     public ComandoBloquearCerradura(String nombreDispositivo) {
@@ -9,11 +9,11 @@ public class ComandoBloquearCerradura extends ComandoBase {
 
     @Override
     public void ejecutar() {
-        receptor(IBloqueable.class).bloquear();
+        ((CerraduraProxy) receptor()).bloquear();
     }
 
     @Override
     public void deshacer() {
-        receptor(IBloqueable.class).desbloquear();
+        ((CerraduraProxy) receptor()).desbloquear();
     }
 }

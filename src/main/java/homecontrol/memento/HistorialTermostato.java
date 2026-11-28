@@ -15,8 +15,4 @@ public class HistorialTermostato {
     public MementoTermostato deshacer() {
         return pila.isEmpty() ? null : pila.pop();
     }
-
-    public int cantidad() {
-        return pila.size();
-    }
 }

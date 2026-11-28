@@ -26,8 +26,4 @@ public class ControlComandos {
             deshacerUltimo();
         }
     }
-
-    public int pendientes() {
-        return historial.size();
-    }
 }
